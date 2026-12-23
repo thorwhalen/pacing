@@ -31,7 +31,9 @@ class TranscriptionResult(BaseModel):
         is_partial: Whether this is a partial (streaming) result
     """
 
-    model_config = ConfigDict(hide_input_in_errors=True)  # its message does not quote the text
+    model_config = ConfigDict(
+        hide_input_in_errors=True
+    )  # its message does not quote the text
 
     text: str
     timestamp: datetime = Field(default_factory=datetime.now)

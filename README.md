@@ -66,7 +66,7 @@ from pacing import (
     OperatingMode,
     SessionMetadata,
     MockAudioProvider,
-    UncertaintyAuditor
+    UncertaintyAuditor,
 )
 
 # Initialize platform in DEV mode
@@ -82,11 +82,12 @@ session = SessionMetadata(
     patient_id="patient_123",
     clinician_id="clinician_456",
     start_time=datetime.now(),
-    session_type="counseling"
+    session_type="counseling",
 )
 
 # Start live session with mock audio
 audio = MockAudioProvider(total_duration_sec=30.0)
+
 
 async def run_session():
     await platform.start_live_session(session, audio)
@@ -100,6 +101,7 @@ async def run_session():
     for item in review_queue:
         print(f"  - [{item.priority}] {item.transcription.text}")
         print(f"    Reason: {item.reason}")
+
 
 asyncio.run(run_session())
 ```
@@ -117,7 +119,7 @@ from pacing import (
     SubstanceType,
     SubstanceUseStatus,
     Intervention,
-    InterventionType
+    InterventionType,
 )
 
 # Initialize platform
@@ -132,7 +134,7 @@ patient = PatientGraph(
             event_type=EventType.JOB_CHANGE,
             description="Lost job due to budget cuts",
             date=datetime.now() - timedelta(days=15),
-            impact_score=-0.7
+            impact_score=-0.7,
         )
     ],
     substance_use_records=[
@@ -141,7 +143,7 @@ patient = PatientGraph(
             substance_type=SubstanceType.OPIOIDS,
             status=SubstanceUseStatus.REMISSION,
             date=datetime.now() - timedelta(days=180),
-            notes="6 months sober"
+            notes="6 months sober",
         )
     ],
     interventions=[
@@ -150,9 +152,9 @@ patient = PatientGraph(
             intervention_type=InterventionType.MEDICATION,
             description="Buprenorphine 8mg daily",
             start_date=datetime.now() - timedelta(days=180),
-            effectiveness_score=0.85
+            effectiveness_score=0.85,
         )
-    ]
+    ],
 )
 
 # Calculate risk
@@ -174,7 +176,7 @@ from pacing import (
     PacingPlatform,
     create_stable_housing_mutation,
     create_employment_mutation,
-    create_mat_intervention_mutation
+    create_mat_intervention_mutation,
 )
 
 # Initialize platform with simulation-capable model
@@ -197,13 +199,13 @@ scenarios = {
     "Stable Housing": [create_stable_housing_mutation()],
     "Housing + Employment": [
         create_stable_housing_mutation(),
-        create_employment_mutation(employed=True)
+        create_employment_mutation(employed=True),
     ],
     "Full Support": [
         create_stable_housing_mutation(),
         create_employment_mutation(employed=True),
-        create_mat_intervention_mutation()
-    ]
+        create_mat_intervention_mutation(),
+    ],
 }
 
 comparison = sim.compare_scenarios(scenarios)
@@ -227,16 +229,14 @@ from pacing.core.transcription_interfaces import ITranscriber
 from pacing.models.data_models import TranscriptionResult
 import numpy as np
 
+
 class DeepgramTranscriber(ITranscriber):
     def __init__(self, api_key: str):
         self.api_key = api_key
         # Initialize Deepgram client...
 
     async def transcribe_chunk(
-        self,
-        audio_chunk: np.ndarray,
-        sample_rate: int,
-        is_final: bool = False
+        self, audio_chunk: np.ndarray, sample_rate: int, is_final: bool = False
     ) -> TranscriptionResult:
         # Call Deepgram API...
         # Return TranscriptionResult with text and confidence
@@ -244,6 +244,7 @@ class DeepgramTranscriber(ITranscriber):
 
     def supports_speaker_diarization(self) -> bool:
         return True
+
 
 # Use it
 platform.set_transcriber(DeepgramTranscriber(api_key="your_key"))
@@ -255,12 +256,9 @@ platform.set_transcriber(DeepgramTranscriber(api_key="your_key"))
 from pacing.core.model_interfaces import ISimulationModel
 from pacing.models.data_models import PatientGraph, RiskReport
 
+
 class MyBayesianNetwork(ISimulationModel):
-    def calculate_risk(
-        self,
-        patient_data: PatientGraph,
-        options = None
-    ) -> RiskReport:
+    def calculate_risk(self, patient_data: PatientGraph, options=None) -> RiskReport:
         # Your probabilistic inference logic
         # (e.g., using pgmpy, PyMC, or custom implementation)
         pass
@@ -268,6 +266,7 @@ class MyBayesianNetwork(ISimulationModel):
     def calculate_risk_delta(self, baseline, modified, options=None):
         # Compare baseline vs modified scenarios
         pass
+
 
 # Use it
 platform.set_risk_model(MyBayesianNetwork())
@@ -279,6 +278,7 @@ platform.set_risk_model(MyBayesianNetwork())
 from pacing.core.agent_interfaces import ISidecarAgent
 from pacing.models.data_models import TranscriptionResult
 
+
 class GuideAgent(ISidecarAgent):
     """Monitors for missing critical information."""
 
@@ -287,9 +287,7 @@ class GuideAgent(ISidecarAgent):
         self.covered_topics = set()
 
     async def on_transcription_update(
-        self,
-        transcription: TranscriptionResult,
-        context = None
+        self, transcription: TranscriptionResult, context=None
     ):
         text_lower = transcription.text.lower()
 
@@ -305,6 +303,7 @@ class GuideAgent(ISidecarAgent):
 
     def get_agent_name(self) -> str:
         return "GuideAgent"
+
 
 # Use it
 platform.register_agent(GuideAgent())
@@ -422,7 +421,7 @@ class TopicTrackingAgent(ISidecarAgent):
 models = {
     "Rule-Based": RuleBasedModel(),
     "Bayesian Network": BayesianNetworkModel(),
-    "Random Forest": MLModel()
+    "Random Forest": MLModel(),
 }
 
 for name, model in models.items():
@@ -441,7 +440,7 @@ prediction = sim.simulate_mutation(housing_mutation)
 actual_outcome = load_patient_data_at_followup(patient_id, months=6)
 actual_report = platform.calculate_risk(actual_outcome)
 
-accuracy = abs(prediction['modified_risk'] - actual_report.risk_score)
+accuracy = abs(prediction["modified_risk"] - actual_report.risk_score)
 print(f"Prediction error: {accuracy:.2%}")
 ```
 
