@@ -1,0 +1,12 @@
+pacing.core.transcription\_interfaces
+=====================================
+
+.. automodule:: pacing.core.transcription_interfaces
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      ITranscriber
+   

@@ -1,0 +1,12 @@
+pacing.impl.agents.uncertainty\_auditor
+=======================================
+
+.. automodule:: pacing.impl.agents.uncertainty_auditor
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      UncertaintyAuditor
+   

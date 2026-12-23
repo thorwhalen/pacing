@@ -1,0 +1,13 @@
+pacing.core.agent\_interfaces
+=============================
+
+.. automodule:: pacing.core.agent_interfaces
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      IScribeAgent
+      ISidecarAgent
+   

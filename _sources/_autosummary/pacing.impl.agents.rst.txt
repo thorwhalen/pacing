@@ -1,0 +1,13 @@
+pacing.impl.agents
+==================
+
+.. automodule:: pacing.impl.agents
+
+   
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   uncertainty_auditor

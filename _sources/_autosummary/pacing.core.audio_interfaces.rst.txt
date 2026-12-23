@@ -1,0 +1,12 @@
+pacing.core.audio\_interfaces
+=============================
+
+.. automodule:: pacing.core.audio_interfaces
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      IAudioProvider
+   

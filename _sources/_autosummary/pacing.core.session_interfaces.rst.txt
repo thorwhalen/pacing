@@ -1,0 +1,12 @@
+pacing.core.session\_interfaces
+===============================
+
+.. automodule:: pacing.core.session_interfaces
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      ISessionStream
+   

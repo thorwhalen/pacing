@@ -1,0 +1,13 @@
+pacing.impl.defaults.mock\_audio
+================================
+
+.. automodule:: pacing.impl.defaults.mock_audio
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      MockAudioProvider
+      ScriptedAudioProvider
+   

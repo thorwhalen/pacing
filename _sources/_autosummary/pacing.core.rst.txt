@@ -1,0 +1,17 @@
+pacing.core
+===========
+
+.. automodule:: pacing.core
+
+   
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   agent_interfaces
+   audio_interfaces
+   model_interfaces
+   session_interfaces
+   transcription_interfaces

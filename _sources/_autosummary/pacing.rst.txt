@@ -1,0 +1,53 @@
+﻿pacing
+======
+
+.. automodule:: pacing
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      create_stable_housing_mutation
+      create_employment_mutation
+      create_mat_intervention_mutation
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      PacingPlatform
+      OperatingMode
+      TranscriptionResult
+      PatientGraph
+      Event
+      EventType
+      SubstanceUse
+      SubstanceType
+      SubstanceUseStatus
+      Intervention
+      InterventionType
+      RiskReport
+      SessionMetadata
+      SimulationContext
+      Mutation
+      MutationType
+      MockTranscriber
+      AdaptiveConfidenceTranscriber
+      MockAudioProvider
+      MockBayesianModel
+      MockSimulationModel
+      UncertaintyAuditor
+   
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   core
+   impl
+   models
+   platform
+   privacy
+   simulation

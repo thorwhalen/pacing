@@ -1,0 +1,37 @@
+# pacing
+
+> Platform for Agentic Clinical Intelligence with Networked Graphs
+
+## Pages
+
+- [PACING: Platform for Agentic Clinical Intelligence with Networked Graphs](index.html.md): A clinical decision support system for Substance Use Disorder (SUD) treatment that combines real-tim...
+- [API reference](api.html.md): | pacing | PACING: Platform for Agentic Clinical Intelligence with Networked Graphs |
+- [pacing](_autosummary/pacing.html.md): PACING: Platform for Agentic Clinical Intelligence with Networked Graphs
+- [pacing.core](_autosummary/pacing.core.html.md): | agent_interfaces | Agent interfaces for the PACING platform. |
+- [pacing.core.agent_interfaces](_autosummary/pacing.core.agent_interfaces.html.md): Agent interfaces for the PACING platform.
+- [pacing.core.audio_interfaces](_autosummary/pacing.core.audio_interfaces.html.md): Audio provider interfaces for the PACING platform.
+- [pacing.core.model_interfaces](_autosummary/pacing.core.model_interfaces.html.md): Risk model interfaces for the PACING platform.
+- [pacing.core.session_interfaces](_autosummary/pacing.core.session_interfaces.html.md): Session stream interfaces for the PACING platform.
+- [pacing.core.transcription_interfaces](_autosummary/pacing.core.transcription_interfaces.html.md): Transcription interfaces for the PACING platform.
+- [pacing.impl](_autosummary/pacing.impl.html.md): | agents | |
+- [pacing.impl.agents](_autosummary/pacing.impl.agents.html.md): | uncertainty_auditor | Uncertainty Auditor Agent for the PACING platform. |
+- [pacing.impl.agents.uncertainty_auditor](_autosummary/pacing.impl.agents.uncertainty_auditor.html.md): Uncertainty Auditor Agent for the PACING platform.
+- [pacing.impl.defaults](_autosummary/pacing.impl.defaults.html.md): | mock_audio | Mock audio provider for testing and demonstration. |
+- [pacing.impl.defaults.mock_audio](_autosummary/pacing.impl.defaults.mock_audio.html.md): Mock audio provider for testing and demonstration.
+- [pacing.impl.defaults.mock_risk_model](_autosummary/pacing.impl.defaults.mock_risk_model.html.md): Mock risk models for testing and demonstration.
+- [pacing.impl.defaults.mock_transcriber](_autosummary/pacing.impl.defaults.mock_transcriber.html.md): Mock transcriber for testing and demonstration.
+- [pacing.models](_autosummary/pacing.models.html.md): | data_models | Core data models for the PACING platform. |
+- [pacing.models.data_models](_autosummary/pacing.models.data_models.html.md): Core data models for the PACING platform.
+- [pacing.platform](_autosummary/pacing.platform.html.md): Main PACING platform orchestrator.
+- [pacing.privacy](_autosummary/pacing.privacy.html.md): Page content
+- [pacing.simulation](_autosummary/pacing.simulation.html.md): | simulation_engine | Simulation engine for What-If analysis in PACING. |
+- [pacing.simulation.simulation_engine](_autosummary/pacing.simulation.simulation_engine.html.md): Simulation engine for What-If analysis in PACING.
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-23 16:09 UTC from commit feae901 on branch main, for pacing ...
+
+## Optional
+
+- [pacing.md](pacing.md): Complete documentation in a single file.
+
+## Build
+
+- [build_info.json](build_info.json): build provenance (commit, version, tool versions, whether the docs match the package)

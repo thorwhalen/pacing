@@ -1,0 +1,13 @@
+pacing.impl.defaults.mock\_risk\_model
+======================================
+
+.. automodule:: pacing.impl.defaults.mock_risk_model
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      MockBayesianModel
+      MockSimulationModel
+   

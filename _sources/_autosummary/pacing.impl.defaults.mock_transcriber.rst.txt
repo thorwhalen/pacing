@@ -1,0 +1,13 @@
+pacing.impl.defaults.mock\_transcriber
+======================================
+
+.. automodule:: pacing.impl.defaults.mock_transcriber
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      AdaptiveConfidenceTranscriber
+      MockTranscriber
+   

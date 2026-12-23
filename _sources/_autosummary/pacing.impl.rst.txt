@@ -1,0 +1,14 @@
+pacing.impl
+===========
+
+.. automodule:: pacing.impl
+
+   
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   agents
+   defaults

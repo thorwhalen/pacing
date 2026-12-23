@@ -1,0 +1,15 @@
+pacing.impl.defaults
+====================
+
+.. automodule:: pacing.impl.defaults
+
+   
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   mock_audio
+   mock_risk_model
+   mock_transcriber

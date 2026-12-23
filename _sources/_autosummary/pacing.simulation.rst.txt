@@ -1,0 +1,13 @@
+pacing.simulation
+=================
+
+.. automodule:: pacing.simulation
+
+   
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   simulation_engine

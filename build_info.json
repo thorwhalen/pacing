@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "built_at": "2026-12-23T16:09:10Z",
+  "package": {
+    "name": "pacing",
+    "version": "0.0.10",
+    "display_name": "pacing",
+    "source": "pyproject.toml"
+  },
+  "git": {
+    "available": true,
+    "commit": "feae9017e05572273a3535855cf5c368a55c3f08",
+    "short_commit": "feae901",
+    "branch": "main",
+    "tags": [
+      "0.0.10"
+    ],
+    "dirty": false,
+    "remote_url": "https://github.com/thorwhalen/pacing",
+    "commit_url": "https://github.com/thorwhalen/pacing/commit/feae9017e05572273a3535855cf5c368a55c3f08",
+    "error": null
+  },
+  "ci": {
+    "provider": "github",
+    "repository": "thorwhalen/pacing",
+    "sha": "5f81f6df8b216f30772db90d30c26d2161429caa",
+    "sha_in_history": true,
+    "ref": "refs/heads/main",
+    "ref_name": "main",
+    "run_id": "51377298002",
+    "run_url": "https://github.com/thorwhalen/pacing/actions/runs/51377298002",
+    "server_url": "https://github.com"
+  },
+  "tools": {
+    "epythet": "0.2.28",
+    "sphinx": "9.1.1",
+    "docutils": "0.22.4",
+    "python": "3.12.16"
+  },
+  "config": {
+    "theme": "auto",
+    "html_theme": "sphinxawesome_theme",
+    "accent": "#6f3f8c",
+    "mode": "auto",
+    "api_generator": "autosummary",
+    "ignore": [
+      "tests/",
+      "scrap/",
+      "examples/"
+    ],
+    "agent_outputs": true,
+    "aggregates": [
+      "md"
+    ],
+    "ai_artifacts": true,
+    "provenance": true,
+    "docs_dir": "docsrc"
+  },
+  "site": {
+    "modules_documented": 20,
+    "objects_documented": 227
+  },
+  "pypi": {
+    "checked": true,
+    "latest": "0.0.10",
+    "relation": "same",
+    "error": null
+  },
+  "reproduce": "git clone https://github.com/thorwhalen/pacing && cd pacing\ngit checkout feae9017e05572273a3535855cf5c368a55c3f08\npip install \"epythet==0.2.28\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "warnings": [],
+  "alignment": {
+    "aligned": true,
+    "notes": []
+  }
+}

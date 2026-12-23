@@ -1,0 +1,14 @@
+pacing.platform
+===============
+
+.. automodule:: pacing.platform
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      BasicSessionStream
+      OperatingMode
+      PacingPlatform
+   
