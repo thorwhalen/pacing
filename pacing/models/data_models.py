@@ -31,7 +31,7 @@ class TranscriptionResult(BaseModel):
         is_partial: Whether this is a partial (streaming) result
     """
 
-    model_config = ConfigDict(hide_input_in_errors=True)  # an error does not quote the text
+    model_config = ConfigDict(hide_input_in_errors=True)  # its message does not quote the text
 
     text: str
     timestamp: datetime = Field(default_factory=datetime.now)
@@ -246,6 +246,8 @@ class ReviewQueueItem(BaseModel):
     that require verification.
     """
 
+    model_config = ConfigDict(hide_input_in_errors=True)
+
     item_id: str
     transcription: TranscriptionResult
     flagged_at: datetime = Field(default_factory=datetime.now)
@@ -261,6 +263,8 @@ class ExtractedEntity(BaseModel):
 
     Examples: medications mentioned, life events discussed, substance use reported.
     """
+
+    model_config = ConfigDict(hide_input_in_errors=True)
 
     entity_type: str  # "medication", "life_event", "substance_use", etc.
     value: str

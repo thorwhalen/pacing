@@ -14,6 +14,7 @@ from pacing import (
     TranscriptionResult,
     UncertaintyAuditor,
 )
+from pacing.models.data_models import ExtractedEntity, ReviewQueueItem
 
 SAID = "the heron takes suboxone"
 
@@ -80,8 +81,16 @@ def test_without_a_known_mode_nothing_said_is_printed(capsys, context):
     assert "heron" not in capsys.readouterr().out
 
 
-def test_a_result_that_is_refused_does_not_quote_the_text():
+@pytest.mark.parametrize(
+    "make",
+    [
+        lambda: TranscriptionResult(text=SAID),
+        lambda: ReviewQueueItem(item_id="1", reason="r", transcription={"text": SAID}),
+        lambda: ExtractedEntity(entity_type="medication", value="v", source_text=SAID),
+    ],
+)
+def test_the_message_of_a_refused_result_does_not_quote_the_text(make):
     with pytest.raises(ValueError) as refused:
-        TranscriptionResult(text=SAID)
-    assert "confidence_score" in str(refused.value)
+        make()
+    assert "confidence" in str(refused.value)
     assert "heron" not in str(refused.value)
