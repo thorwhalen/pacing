@@ -137,6 +137,7 @@ class BasicSessionStream(ISessionStream):
                 "session_id": self._current_session.session_id,
                 "patient_id": self._current_session.patient_id,
                 "clinician_id": self._current_session.clinician_id,
+                "operating_mode": self.operating_mode,
             }
 
         # Process agents in parallel

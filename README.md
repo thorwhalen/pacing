@@ -355,6 +355,8 @@ pacing/
 | **DEV_MODE** | Persisted | Persisted | Persisted |
 | **PROD_MODE** | Ephemeral | Ephemeral | Persisted |
 
+In `PROD_MODE` the platform prints session and item ids, never what was said. The mode reaches every agent as `context["operating_mode"]`; an agent that prints or logs should check it, as `UncertaintyAuditor` does.
+
 ### Recommendations for Production
 
 1. **Use PROD_MODE** unless debugging

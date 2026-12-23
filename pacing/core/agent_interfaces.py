@@ -45,7 +45,8 @@ class ISidecarAgent(ABC):
 
         Args:
             transcription: The new transcription result
-            context: Optional context (e.g., session metadata, patient ID)
+            context: Optional context (session, patient and clinician ids, and the
+                "operating_mode": print or log what was said only in DEV_MODE)
 
         Notes:
             - This method should be non-blocking and fast
