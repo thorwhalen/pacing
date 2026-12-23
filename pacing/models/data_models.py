@@ -8,7 +8,7 @@ ensuring type safety and validation at runtime.
 from datetime import datetime
 from enum import Enum
 from typing import List, Optional, Dict, Any
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class ConfidenceLevel(str, Enum):
@@ -30,6 +30,8 @@ class TranscriptionResult(BaseModel):
         speaker_id: Optional speaker identification
         is_partial: Whether this is a partial (streaming) result
     """
+
+    model_config = ConfigDict(hide_input_in_errors=True)  # its message does not quote the text
 
     text: str
     timestamp: datetime = Field(default_factory=datetime.now)
@@ -244,6 +246,8 @@ class ReviewQueueItem(BaseModel):
     that require verification.
     """
 
+    model_config = ConfigDict(hide_input_in_errors=True)
+
     item_id: str
     transcription: TranscriptionResult
     flagged_at: datetime = Field(default_factory=datetime.now)
@@ -259,6 +263,8 @@ class ExtractedEntity(BaseModel):
 
     Examples: medications mentioned, life events discussed, substance use reported.
     """
+
+    model_config = ConfigDict(hide_input_in_errors=True)
 
     entity_type: str  # "medication", "life_event", "substance_use", etc.
     value: str

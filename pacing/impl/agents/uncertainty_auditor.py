@@ -11,6 +11,7 @@ from datetime import datetime
 
 from pacing.core.agent_interfaces import ISidecarAgent
 from pacing.models.data_models import TranscriptionResult, ReviewQueueItem
+from pacing.platform import OperatingMode
 
 
 class UncertaintyAuditor(ISidecarAgent):
@@ -35,6 +36,7 @@ class UncertaintyAuditor(ISidecarAgent):
     Privacy Note:
     - The auditor stores transcriptions (text) for review, not raw audio
     - In production, implement retention policies for the review queue
+    - What was said is printed only when the context's "operating_mode" is DEV_MODE
     """
 
     def __init__(
@@ -162,11 +164,17 @@ class UncertaintyAuditor(ISidecarAgent):
                 f"exceeds max ({self.max_queue_size}). Consider reviewing items."
             )
 
-        # Log for demonstration
-        print(
-            f'[UncertaintyAuditor] Flagged: "{transcription.text}" '
-            f"[Priority: {priority}, Reason: {reason}]"
-        )
+        # What was said (the reason can quote it too) is printed in DEV_MODE only.
+        if (context or {}).get("operating_mode") == OperatingMode.DEV_MODE:
+            print(
+                f'[UncertaintyAuditor] Flagged: "{transcription.text}" '
+                f"[Priority: {priority}, Reason: {reason}]"
+            )
+        else:
+            print(
+                f"[UncertaintyAuditor] Flagged item {item.item_id} "
+                f"[Priority: {priority}]"
+            )
 
     def on_session_start(self, session_id: str, metadata: dict) -> None:
         """
