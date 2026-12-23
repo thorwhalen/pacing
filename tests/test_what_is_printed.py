@@ -18,10 +18,18 @@ from pacing import (
 SAID = "the heron takes suboxone"
 
 
+class SureTranscriber(MockTranscriber):
+    """Always as sure as told: the mock is unsure at random now and then."""
+
+    async def transcribe_chunk(self, *args, **kwargs):
+        said = await super().transcribe_chunk(*args, **kwargs)
+        return said.model_copy(update={"confidence_score": self.base_confidence})
+
+
 def run_session(operating_mode, *, confidence):
     platform = PacingPlatform(operating_mode=operating_mode)
     platform.set_transcriber(
-        MockTranscriber(
+        SureTranscriber(
             script=[SAID], latency_ms=0, base_confidence=confidence, confidence_variance=0
         )
     )
@@ -70,3 +78,10 @@ def test_without_a_known_mode_nothing_said_is_printed(capsys, context):
     asyncio.run(auditor.on_transcription_update(said, context))
     assert auditor.total_flagged == 1
     assert "heron" not in capsys.readouterr().out
+
+
+def test_a_result_that_is_refused_does_not_quote_the_text():
+    with pytest.raises(ValueError) as refused:
+        TranscriptionResult(text=SAID)
+    assert "confidence_score" in str(refused.value)
+    assert "heron" not in str(refused.value)
